@@ -21,13 +21,14 @@ intervalo**, la campana suena al inicio de cada uno y en lo que queda se descans
   y qué sigue. La búlgara son dos intervalos: izquierda y derecha.
 - Entre bloques aparece "Cambia de estación" y el reloj espera un toque.
 - Intervalos (pierna 1:30, máquinas 1:15, calistenia 1:20) y preparación, en ajustes.
-- **Anotar serie por serie, sin pausar.** Debajo de Pausa/Reiniciar aparece el botón
+- **Anotar serie por serie, sin pausar.** Abajo, junto a Pausa, aparece el botón
   "Anotar serie N · ejercicio" en cuanto arranca el primer intervalo de trabajo. Abre
-  una hoja con reps y peso en grande (botones −/+ de 78 px) y tres botones de
+  una hoja con reps y peso en grande y tres botones de
   esfuerzo: **Fácil · Bien · Duro**. Tocar uno guarda y cierra, así que con el
   prellenado bien son **2 toques por serie** (abrir + calificar). "Guardar sin
-  calificar" queda como opción chica. El reloj sigue corriendo arriba y en la propia
-  hoja, y la campana suena igual. Tocar el escenario sigue siendo pausa: el botón es aparte.
+  calificar" queda como opción chica. El reloj sigue corriendo arriba y la
+  campana suena igual. La hoja se cierra tocando fuera o deslizándola hacia abajo: no
+  guarda, pero lo escrito queda como borrador. Tocar el escenario sigue siendo pausa: el botón es aparte.
   - **Unidad lb / kg:** la píldora bajo el peso cambia la unidad (no convierte el
     número: dice en qué está). Por default **lb**, que es como vienen marcadas las
     mancuernas y máquinas del club; se recuerda por ejercicio. −/+ suben 5 lb o 2.5 kg.
@@ -47,9 +48,10 @@ intervalo**, la campana suena al inicio de cada uno y en lo que queda se descans
   (izquierda, derecha). En el registro, `reps[i]` es **el lado más bajo** de la serie
   —el que decide si ya toca subir peso en la progresión doble— y el detalle va en
   `reps_by_side`. El esfuerzo de la serie es el del lado más duro.
-- Al terminar (o abandonar con series hechas) se abre "Anota la sesión" **ya llena** con
-  lo capturado (el peso en la unidad en que se anotó): el RIR es opcional, o corregir algo. Se guarda en la misma entrada y se
-  vuelve a subir. Si se apaga "Anotar pesos al final", lo capturado se guarda igual.
+- Al terminar (o abandonar con series hechas) sale el **resumen**: cada serie es un botón
+  que abre la misma hoja para anotarla o corregirla, y "+ RIR" pone el RIR de la última
+  serie del ejercicio (0 a 4+; se apaga en Ajustes). Cada cambio reescribe la misma
+  entrada y la vuelve a subir. Si se terminó antes, se puede retomar desde el inicio.
 
 Los presets viven en `STRENGTH` dentro de `index.html`.
 
