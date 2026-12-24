@@ -8,6 +8,15 @@ rondas. Todo lo que se configura una vez (tiempos, volumen, pantalla, registro)
 vive detrás del botón de ajustes, arriba a la derecha. El botón se bloquea
 mientras el timer corre, para no esconder el reloj a media serie.
 
+## Sonido
+
+Con "Sonar con el teléfono bloqueado" encendido en Ajustes (viene apagado), al arrancar
+se arma una pista de audio con los avisos del tramo (hasta el próximo cambio
+de estación o el final) y se reproduce con `<audio>`, que en iOS puede seguir sonando con
+el teléfono bloqueado o en otra app. Mientras suena, los avisos sueltos (Web Audio) se
+callan; si iOS la corta, entran ellos. iOS no la mezcla con otra app: pausa la música.
+Apagado, solo hay avisos sueltos y suenan con la app abierta.
+
 ## Modo Fuerza
 
 Para días de pesas en pares de músculos que no compiten: **una serie por

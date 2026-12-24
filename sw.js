@@ -1,4 +1,4 @@
-const CACHE = "ringtimer-v25";
+const CACHE = "ringtimer-v26";
 const ASSETS = [
   "./",
   "./index.html",
