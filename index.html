@@ -129,7 +129,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .sechead{display:block;margin:28px 0 2px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--t2)}
 .card{background:none;padding:0}
 .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.row .lab{flex:1;font-size:16px;min-width:0}
+.row .lab{flex:1;font-size:16px;min-width:0;overflow-wrap:anywhere}
 .row .sub{display:block;font-size:13px;color:var(--t2)}
 .tok{display:block;width:100%;margin-top:8px;background:var(--raise);border:1px solid var(--line);border-radius:12px;color:var(--t1);font:inherit;font-size:15px;padding:11px 12px}
 .tok::placeholder{color:var(--t3)}
@@ -1170,7 +1170,20 @@ function upsert(arr,item){
   arr.push(item);
 }
 
-async function pushLog(){
+// Una sola subida a la vez: dos en paralelo (la automática al abrir y el
+// botón) chocan en GitHub con 409. Si piden otra mientras corre, se repite
+// al terminar para llevarse lo que haya cambiado.
+var pushing=null,pushAgain=false;
+function pushLog(){
+  if(pushing){pushAgain=true;return pushing}
+  pushing=(async function(){
+    try{do{pushAgain=false;await pushOnce()}while(pushAgain&&pending().length)}
+    finally{pushing=null}
+  })();
+  return pushing;
+}
+
+async function pushOnce(){
   if(!LOGCFG.token||!LOGCFG.repo)return;
   var todo=pending();
   if(!todo.length)return;
@@ -1222,7 +1235,9 @@ async function pushLog(){
         throw new Error("PUT "+put.status+(detail?" · "+detail:""));
       }
       var all=readLog();
-      all.forEach(function(e){if(e.date===date&&!e.synced)e.synced=true});
+      // solo lo que se mandó tal cual: si se editó durante la subida, sigue pendiente
+      var sent={};byDate[date].forEach(function(e){sent[e.id]=JSON.stringify(e)});
+      all.forEach(function(e){if(!e.synced&&sent[e.id]===JSON.stringify(e))e.synced=true});
       writeLog(all);ok++;
     }catch(err){fail++;lastErr=err&&err.message?err.message:"error desconocido"}
   }
