@@ -1,4 +1,4 @@
-const CACHE = "ringtimer-v22";
+const CACHE = "ringtimer-v23";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,10 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+
+  // Solo archivos de la app. Las respuestas de la API de GitHub nunca se
+  // guardan: un 404 en caché hace que la subida salga sin sha y falle (422).
+  if (new URL(e.request.url).origin !== self.location.origin) return;
 
   // El HTML va primero a la red: así una versión nueva se ve en la misma
   // carga, no en la siguiente. La caché queda solo como respaldo offline.
